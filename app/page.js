@@ -16,3 +16,4 @@ export default function Home() {
     </main>
   );
 }
+<a href="/privacy" className="underline">Privacy</a>

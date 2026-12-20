@@ -44,5 +44,65 @@
       "Pick the issuer and document type, then fetch it."
     ],
     "lastVerified": "2026-12-20"
+  },
+  {
+    "id": "voter-id",
+    "name": "Voter ID (e-EPIC)",
+    "category": "Identity",
+    "description": "Download your digital Voter ID card.",
+    "officialUrl": "https://voters.eci.gov.in",
+    "needs": ["EPIC number or form reference", "Mobile number registered with Election Commission"],
+    "steps": [
+      "Open the official site and log in with your mobile number.",
+      "Find the 'Download e-EPIC' option.",
+      "Enter your EPIC number and verify with OTP.",
+      "Download the PDF."
+    ],
+    "lastVerified": "2026-12-20"
+  },
+  {
+    "id": "driving-licence",
+    "name": "Driving Licence / RC",
+    "category": "Vehicle",
+    "description": "Services for driving licence and vehicle registration.",
+    "officialUrl": "https://parivahan.gov.in",
+    "needs": ["Licence or vehicle number", "Mobile number linked to it"],
+    "steps": [
+      "Open the official Parivahan site.",
+      "Choose the Driving Licence or Vehicle Registration service for your state.",
+      "Enter your number and verify as asked.",
+      "You can also fetch the digital copy through DigiLocker."
+    ],
+    "lastVerified": "2026-12-20"
+  },
+  {
+    "id": "passport",
+    "name": "Passport (apply / track status)",
+    "category": "Travel",
+    "description": "Apply for a passport or track your application.",
+    "officialUrl": "https://www.passportindia.gov.in",
+    "needs": ["Email ID to register", "Identity and address proofs"],
+    "steps": [
+      "Open the official Passport Seva site and register.",
+      "Log in and choose the application type.",
+      "Fill the form and pay the fee.",
+      "Book an appointment at a passport office."
+    ],
+    "lastVerified": "2026-12-20"
+  },
+  {
+    "id": "epf-passbook",
+    "name": "EPF / UAN Passbook",
+    "category": "Employment",
+    "description": "View and download your provident fund passbook.",
+    "officialUrl": "https://www.epfindia.gov.in",
+    "needs": ["UAN number", "Password / registered mobile"],
+    "steps": [
+      "Open the official EPFO site.",
+      "Go to the Member Passbook service.",
+      "Log in with your UAN and password.",
+      "View or download the passbook."
+    ],
+    "lastVerified": "2026-12-20"
   }
 ]
