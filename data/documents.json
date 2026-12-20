@@ -1,0 +1,48 @@
+[
+  {
+    "id": "aadhaar",
+    "name": "Aadhaar Card (e-Aadhaar)",
+    "category": "Identity",
+    "description": "Download your Aadhaar as a password-protected PDF.",
+    "officialUrl": "https://myaadhaar.uidai.gov.in",
+    "needs": ["Aadhaar number or VID", "Mobile number linked to Aadhaar"],
+    "steps": [
+      "Click the official website button below.",
+      "Choose 'Download Aadhaar'.",
+      "Enter your Aadhaar number and the captcha.",
+      "Enter the OTP sent to your registered mobile.",
+      "Download the PDF. Password: first 4 letters of your name (CAPITALS) + birth year."
+    ],
+    "lastVerified": "2026-12-20"
+  },
+  {
+    "id": "pan",
+    "name": "e-PAN",
+    "category": "Tax",
+    "description": "Download an instant e-PAN using your Aadhaar-linked mobile.",
+    "officialUrl": "https://www.incometax.gov.in",
+    "needs": ["PAN or Aadhaar number", "Registered mobile"],
+    "steps": [
+      "Open the official site.",
+      "Find 'Instant e-PAN' under Quick Links.",
+      "Choose 'Check status / Download PAN'.",
+      "Verify with OTP and download the PDF."
+    ],
+    "lastVerified": "2026-12-20"
+  },
+  {
+    "id": "digilocker",
+    "name": "DigiLocker (all documents in one place)",
+    "category": "Identity",
+    "description": "Government wallet that holds Aadhaar, DL, marksheets, PAN, and more.",
+    "officialUrl": "https://www.digilocker.gov.in",
+    "needs": ["Mobile number", "Aadhaar (for full access)"],
+    "steps": [
+      "Sign up on the official site or app.",
+      "Verify with OTP.",
+      "Go to 'Issued Documents' or 'Search Documents'.",
+      "Pick the issuer and document type, then fetch it."
+    ],
+    "lastVerified": "2026-12-20"
+  }
+]
