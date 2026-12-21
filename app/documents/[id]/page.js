@@ -1,7 +1,14 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getDocument } from "@/lib/documents";
 
 const REPO = "deepus-03/govdocs-guide";
+
+export async function generateMetadata({ params }) {
+  const { id } = await params;
+  const doc = getDocument(id);
+  return { title: doc ? `${doc.name} | GovDocs Guide` : "Not found" };
+}
 
 export default async function DocPage({ params }) {
   const { id } = await params;
@@ -13,32 +20,66 @@ export default async function DocPage({ params }) {
     `&title=${encodeURIComponent("Broken link: " + doc.name)}`;
 
   return (
-    <main className="max-w-2xl mx-auto p-6">
-      <a href="/" className="text-sm underline">← Back</a>
-      <h1 className="text-2xl font-bold mt-4">{doc.name}</h1>
-      <p className="text-green-700 text-sm mt-1">
-        ✔ Official govt link · last verified {doc.lastVerified}
-      </p>
-      <p className="mt-4">{doc.description}</p>
+    <main className="mx-auto max-w-3xl px-5 py-10">
+      <Link href="/" className="text-sm text-slate-500 hover:text-slate-900">
+        ← All documents
+      </Link>
 
-      <h2 className="font-semibold mt-6">What you need</h2>
-      <ul className="list-disc ml-6">{doc.needs.map((n) => <li key={n}>{n}</li>)}</ul>
+      <div className="mt-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+        <span className="text-xs font-medium uppercase tracking-wide text-indigo-600">
+          {doc.category}
+        </span>
+        <h1 className="mt-1 text-3xl font-extrabold tracking-tight">{doc.name}</h1>
+        <p className="mt-2 text-slate-600">{doc.description}</p>
 
-      <h2 className="font-semibold mt-6">Steps</h2>
-      <ol className="list-decimal ml-6 space-y-1">{doc.steps.map((s) => <li key={s}>{s}</li>)}</ol>
+        <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700">
+          ✔ Official government link · last verified {doc.lastVerified}
+        </p>
 
-      <a
-        href={doc.officialUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="inline-block mt-8 bg-blue-600 text-white px-5 py-3 rounded-lg"
-      >
-        Go to Official Website ↗
-      </a>
-      <p className="text-xs text-gray-500 mt-2">Opens {new URL(doc.officialUrl).hostname}</p>
+        <h2 className="mt-8 text-lg font-semibold">What you need</h2>
+        <ul className="mt-3 space-y-2">
+          {doc.needs.map((n) => (
+            <li key={n} className="flex gap-2 text-slate-700">
+              <span className="text-emerald-600">✓</span> {n}
+            </li>
+          ))}
+        </ul>
 
-      <p className="mt-8 text-sm">
-        Link not working? <a className="underline" href={reportUrl} target="_blank" rel="noopener noreferrer">Report it</a>
+        <h2 className="mt-8 text-lg font-semibold">Steps</h2>
+        <ol className="mt-3 space-y-4">
+          {doc.steps.map((s, i) => (
+            <li key={s} className="flex gap-3">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-indigo-600 text-sm font-semibold text-white">
+                {i + 1}
+              </span>
+              <span className="pt-0.5 text-slate-700">{s}</span>
+            </li>
+          ))}
+        </ol>
+
+        <a
+          href={doc.officialUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-8 flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-6 py-4 font-semibold text-white shadow-sm transition hover:bg-indigo-700"
+        >
+          Go to Official Website ↗
+        </a>
+        <p className="mt-2 text-center text-xs text-slate-500">
+          Opens {new URL(doc.officialUrl).hostname}
+        </p>
+      </div>
+
+      <p className="mt-6 text-center text-sm text-slate-500">
+        Link not working?{" "}
+        <a
+          className="underline hover:text-slate-900"
+          href={reportUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Report it
+        </a>
       </p>
     </main>
   );

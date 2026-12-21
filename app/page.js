@@ -4,16 +4,26 @@ import { getAllDocuments } from "@/lib/documents";
 export default function Home() {
   const docs = getAllDocuments();
   return (
-    <main className="max-w-3xl mx-auto p-6">
-      <h1 className="text-3xl font-bold mb-2">GovDocs Guide</h1>
-      <p className="mb-6 text-gray-600">
-        Find the official government website for your important documents, with simple steps.
-      </p>
-      <DocBrowser docs={docs} />
-      <footer className="mt-12 text-xs text-gray-500">
-        Not affiliated with the Government of India. We never collect your documents or personal details.
-      </footer>
+    <main>
+      <section className="bg-gradient-to-b from-indigo-50 to-slate-50">
+        <div className="mx-auto max-w-5xl px-5 pb-10 pt-14 text-center">
+          <span className="rounded-full bg-indigo-100 px-3 py-1 text-xs font-medium text-indigo-700">
+            ✔ Official .gov.in links only
+          </span>
+          <h1 className="mt-4 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
+            Find your important documents,
+            <br className="hidden sm:block" /> the safe way
+          </h1>
+          <p className="mx-auto mt-4 max-w-xl text-slate-600">
+            Pick a document, follow the simple steps, and download it from the official
+            government website. We never ask for your details.
+          </p>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-5xl px-5 pb-16">
+        <DocBrowser docs={docs} />
+      </section>
     </main>
   );
 }
-<a href="/privacy" className="underline">Privacy</a>
