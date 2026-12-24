@@ -5,10 +5,16 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata = {
+  metadataBase: new URL("https://govdocs-guide.vercel.app"),
   title: "GovDocs Guide: find official document links",
   description:
-    "Find the official government website for your important documents, with simple steps.",
-};
+    "Find the official government website to download Aadhaar, PAN, Voter ID, Driving Licence, Passport and more, with simple steps.",
+  openGraph: {
+    title: "GovDocs Guide",
+    description: "Official .gov.in links and simple steps for your important documents.",
+    type: "website",
+  },
+};  
 
 export default function RootLayout({ children }) {
   return (

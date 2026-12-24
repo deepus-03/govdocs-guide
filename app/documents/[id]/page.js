@@ -7,7 +7,8 @@ const REPO = "deepus-03/govdocs-guide";
 export async function generateMetadata({ params }) {
   const { id } = await params;
   const doc = getDocument(id);
-  return { title: doc ? `${doc.name} | GovDocs Guide` : "Not found" };
+  return {   title: doc ? `How to download ${doc.name} | GovDocs Guide` : "Not found",
+  description: doc ? `${doc.description} Official link and step-by-step guide.` : "", };
 }
 
 export default async function DocPage({ params }) {
